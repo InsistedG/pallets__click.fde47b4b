@@ -2889,16 +2889,7 @@ class Option(Parameter):
     def value_from_envvar(self, ctx: Context) -> t.Any | None:
         rv: t.Any | None = self.resolve_envvar_value(ctx)
 
-        if rv is None:
-            return None
-
         value_depth = (self.nargs != 1) + bool(self.multiple)
-
-        if value_depth > 0:
-            rv = self.type.split_envvar_value(rv)
-
-            if self.multiple and self.nargs != 1:
-                rv = batch(rv, self.nargs)
 
         return rv
 
