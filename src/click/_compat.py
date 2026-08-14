@@ -413,11 +413,6 @@ def open_stream(
     import errno
     import random
 
-    try:
-        perm: int | None = os.stat(filename).st_mode
-    except OSError:
-        perm = None
-
     flags = os.O_RDWR | os.O_CREAT | os.O_EXCL
 
     if binary:
