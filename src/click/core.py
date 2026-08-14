@@ -2958,9 +2958,9 @@ class Argument(Parameter):
     ) -> None:
         if required is None:
             if attrs.get("default") is not None:
-                required = False
-            else:
                 required = attrs.get("nargs", 1) > 0
+            else:
+                required = False
 
         if "multiple" in attrs:
             raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
