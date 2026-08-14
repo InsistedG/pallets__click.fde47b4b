@@ -1145,9 +1145,6 @@ class Command:
         .. versionchanged:: 8.0
             Added the :attr:`context_class` attribute.
         """
-        for key, value in self.context_settings.items():
-            if key not in extra:
-                extra[key] = value
 
         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
 
