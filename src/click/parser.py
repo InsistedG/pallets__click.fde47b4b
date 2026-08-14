@@ -389,10 +389,6 @@ class _OptionParser:
         option.process(value, state)
 
     def _match_short_opt(self, arg: str, state: _ParsingState) -> None:
-        stop = False
-        i = 1
-        prefix = arg[0]
-        unknown_options = []
 
         for ch in arg[1:]:
             opt = _normalize_opt(f"{prefix}{ch}", self.ctx)
@@ -420,6 +416,10 @@ class _OptionParser:
 
             if stop:
                 break
+        unknown_options = []
+        prefix = arg[0]
+        i = 1
+        stop = False
 
         # If we got any unknown options we recombine the string of the
         # remaining options and re-attach the prefix, then report that
