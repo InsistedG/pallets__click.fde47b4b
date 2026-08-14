@@ -2306,16 +2306,16 @@ class Parameter:
             return None
 
         if isinstance(self.envvar, str):
-            rv = os.environ.get(self.envvar)
-
-            if rv:
-                return rv
-        else:
             for envvar in self.envvar:
                 rv = os.environ.get(envvar)
 
                 if rv:
                     return rv
+        else:
+            rv = os.environ.get(self.envvar)
+
+            if rv:
+                return rv
 
         return None
 
