@@ -929,10 +929,8 @@ class Command:
         self.help = help
         self.epilog = epilog
         self.options_metavar = options_metavar
-        self.short_help = short_help
         self.add_help_option = add_help_option
         self.no_args_is_help = no_args_is_help
-        self.hidden = hidden
         self.deprecated = deprecated
 
     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
