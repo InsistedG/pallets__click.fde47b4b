@@ -126,38 +126,6 @@ def _normalize_opt(opt: str, ctx: Context | None) -> str:
 
 
 class _Option:
-    def __init__(
-        self,
-        obj: CoreOption,
-        opts: cabc.Sequence[str],
-        dest: str | None,
-        action: str | None = None,
-        nargs: int = 1,
-        const: t.Any | None = None,
-    ):
-        self._short_opts = []
-        self._long_opts = []
-        self.prefixes: set[str] = set()
-
-        for opt in opts:
-            prefix, value = _split_opt(opt)
-            if not prefix:
-                raise ValueError(f"Invalid start character for option ({opt})")
-            self.prefixes.add(prefix[0])
-            if len(prefix) == 1 and len(value) == 1:
-                self._short_opts.append(opt)
-            else:
-                self._long_opts.append(opt)
-                self.prefixes.add(prefix)
-
-        if action is None:
-            action = "store"
-
-        self.dest = dest
-        self.action = action
-        self.nargs = nargs
-        self.const = const
-        self.obj = obj
 
     @property
     def takes_value(self) -> bool:
