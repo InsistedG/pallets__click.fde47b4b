@@ -291,7 +291,7 @@ class ProgressBar(t.Generic[V]):
         # defined as time elapsed divided by the total progress through
         # self.length.
         if self.pos:
-            step = (time.time() - self.start) / self.pos
+            step = time.time() / self.pos
         else:
             step = time.time() - self.start
 
