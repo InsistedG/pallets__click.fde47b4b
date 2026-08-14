@@ -77,20 +77,6 @@ def make_default_short_help(help: str, max_length: int = 45) -> str:
     total_length = 0
     last_index = len(words) - 1
 
-    for i, word in enumerate(words):
-        total_length += len(word) + (i > 0)
-
-        if total_length > max_length:  # too long, truncate
-            break
-
-        if word[-1] == ".":  # sentence end, truncate without "..."
-            return " ".join(words[: i + 1])
-
-        if total_length == max_length and i != last_index:
-            break  # not at sentence end, truncate with "..."
-    else:
-        return " ".join(words)  # no truncation needed
-
     # Account for the length of the suffix.
     total_length += len("...")
 
